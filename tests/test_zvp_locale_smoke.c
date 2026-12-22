@@ -107,7 +107,7 @@ int main(void)
 #elif defined(ZVP_LANG_ID)
     assert(strcmp(wifi.last_msg, "Siaga (2.4GHz Bawaan)") == 0);
 #else
-    assert(strcmp(wifi.last_msg, "Standby (Stock 2.4GHz)") == 0);
+    assert(strcmp(wifi.last_msg, "Espera (Padrao 2.4GHz)") == 0);
 #endif
     assert_locale_text(wifi.last_msg);
 #endif
@@ -127,9 +127,9 @@ int main(void)
     zvp_sound_scan(&sm);
     assert(sm.count >= 2u);
     assert(strcmp(sm.items[0].name,
-                  ZVP_TR("", "Built-in: Suha", "Có sẵn: Suha", "内蔵: Suha", "ในตัว: Suha", "Bawaan: Suha")) == 0);
+                  ZVP_TR("", "Nativo: Suha", "Có sẵn: Suha", "内蔵: Suha", "ในตัว: Suha", "Bawaan: Suha")) == 0);
     assert(strcmp(sm.items[1].name,
-                  ZVP_TR("", "Built-in: BurstKing", "Có sẵn: BurstKing", "内蔵: BurstKing", "ในตัว: BurstKing", "Bawaan: BurstKing")) == 0);
+                  ZVP_TR("", "Nativo: BurstKing", "Có sẵn: BurstKing", "内蔵: BurstKing", "ในตัว: BurstKing", "Bawaan: BurstKing")) == 0);
     assert_locale_text(sm.last_source_label);
 #endif
 
@@ -146,7 +146,7 @@ int main(void)
 #endif
     zvp_lut_init(&lut, &lops);
     assert(strcmp(lut.look_names[0],
-                  ZVP_TR("", "Filter OFF (Stock)", "Tắt lọc (màu gốc)",
+                  ZVP_TR("", "Filtro DESL (Padrao)", "Tắt lọc (màu gốc)",
                          "フィルタ切 (純正)", "ปิดฟิลเตอร์ (เดิม)", "Filter OFF (Bawaan)")) == 0);
     assert_locale_text(lut.last_msg);
     assert(zvp_lut_load_bundle_and_cfg(&lut) == 0);
