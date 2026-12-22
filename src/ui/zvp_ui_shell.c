@@ -163,11 +163,11 @@ void zvp_ui_build(zvp_ui_t *ui)
     }
 
     static const char *const k_tab_labels[ZVP_PAGE_COUNT] = {
-        ZVP_TR("显示", "Display", "Màn", "表示", "จอภาพ", "Layar"),
-        ZVP_TR("影像", "Image", "Ảnh", "画質", "ภาพ", "Foto"),
-        ZVP_TR("工具", "Tools", "Công", "ツール", "เครื่องมือ", "Alat"),
-        ZVP_TR("操控", "Control", "Phím", "操作", "ควบคุม", "Kontrol"),
-        ZVP_TR("系统", "System", "Hệ", "システム", "ระบบ", "Sistem"),
+        ZVP_TR("显示", "Tela", "Màn", "表示", "จอภาพ", "Layar"),
+        ZVP_TR("影像", "Imagem", "Ảnh", "画質", "ภาพ", "Foto"),
+        ZVP_TR("工具", "Ferram", "Công", "ツール", "เครื่องมือ", "Alat"),
+        ZVP_TR("操控", "Contr", "Phím", "操作", "ควบคุม", "Kontrol"),
+        ZVP_TR("系统", "Sistema", "Hệ", "システム", "ระบบ", "Sistem"),
     };
 
     s_submode = false;

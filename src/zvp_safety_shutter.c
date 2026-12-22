@@ -608,14 +608,14 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
     if (!ctx->ops.phys_read || !ctx->ops.phys_write) {
         ctx->active_flags = want_flags;
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 "%s", ZVP_TR("未挂载物理桥接 (仅模拟状态)", "No phys ops (dry state)", "Chưa gắn phys ops", "物理ブリッジなし (模擬状態)", "ไม่มี phys ops (จำลอง)", "Tanpa phys ops (simulasi)"));
+                 "%s", ZVP_TR("未挂载物理桥接 (仅模拟状态)", "Sem phys ops (modo seco)", "Chưa gắn phys ops", "物理ブリッジなし (模擬状態)", "ไม่มี phys ops (จำลอง)", "Tanpa phys ops (simulasi)"));
         ctx->last_rc = 0;
         return 0;
     }
 
     if (!verify_oril_v4(&ctx->ops)) {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 "%s", ZVP_TR("固件 ORIL v4 头校验未通过", "ORIL v4 check failed", "Lỗi kiểm tra ORIL v4", "FW ORIL v4 検証失敗", "ตรวจสอบ ORIL v4 ไม่ผ่าน", "Cek ORIL v4 gagal"));
+                 "%s", ZVP_TR("固件 ORIL v4 头校验未通过", "Falha checagem ORIL v4", "Lỗi kiểm tra ORIL v4", "FW ORIL v4 検証失敗", "ตรวจสอบ ORIL v4 ไม่ผ่าน", "Cek ORIL v4 gagal"));
         ctx->last_rc = -2;
         return -2;
     }
@@ -627,7 +627,7 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
         if (ctx->hooks_installed) {
             if (write_shm_state(ctx, 0u) != 0) {
                 snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                         "%s", ZVP_TR("写入安全快门 SHM 失败", "SHM write failed", "Lỗi ghi SHM", "安全SS SHM 書込失敗", "เขียน SHM พลาด", "Gagal tulis SHM"));
+                         "%s", ZVP_TR("写入安全快门 SHM 失败", "Falha gravar SHM", "Lỗi ghi SHM", "安全SS SHM 書込失敗", "เขียน SHM พลาด", "Gagal tulis SHM"));
                 ctx->last_rc = -4;
                 return -4;
             }
@@ -636,7 +636,7 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
             ctx->active_flags = 0u;
         }
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 "%s", ZVP_TR("已关闭 · 原厂逻辑", "OFF · Stock AE", "Tắt · AE gốc", "切 · 純正AE制御", "ปิด · AE เดิม", "OFF · AE Bawaan"));
+                 "%s", ZVP_TR("已关闭 · 原厂逻辑", "DESL · AE Padrao", "Tắt · AE gốc", "切 · 純正AE制御", "ปิด · AE เดิม", "OFF · AE Bawaan"));
         ctx->last_rc = 0;
         return 0;
     }
@@ -645,14 +645,14 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
     if (!ctx->hooks_installed) {
         if (preflight_site(&ctx->ops, &k_still_site) != 0) {
             snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                     "%s", ZVP_TR("拍照挂钩 preflight 失败", "Still preflight failed", "Lỗi preflight ảnh", "静止画フック preflight 失敗", "ตรวจ preflight ภาพนิ่งพลาด", "Preflight foto gagal"));
+                     "%s", ZVP_TR("拍照挂钩 preflight 失败", "Falha preflight foto", "Lỗi preflight ảnh", "静止画フック preflight 失敗", "ตรวจ preflight ภาพนิ่งพลาด", "Preflight foto gagal"));
             ctx->last_rc = -6;
             return -6;
         }
         /* 首次装 Stub 前先将 32B 遥测行清零 */
         if (safety_clear_stub_stats(ctx) != 0) {
             snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                     "%s", ZVP_TR("清零遥测区失败", "Stat clear failed", "Lỗi xóa stat", "テレメトリ初期化失敗", "ล้างค่า stat พลาด", "Gagal hapus telemetri"));
+                     "%s", ZVP_TR("清零遥测区失败", "Falha limpar status", "Lỗi xóa stat", "テレメトリ初期化失敗", "ล้างค่า stat พลาด", "Gagal hapus telemetri"));
             ctx->last_rc = -9;
             return -9;
         }
@@ -661,14 +661,14 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
     /* 先写 SHM 并确保全局 DRAM 覆盖处于清零态，再装 Stub 与 BL，确保 CPU1 首帧分流读取即为完整配置 */
     if (write_shm_state(ctx, want_flags) != 0) {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 "%s", ZVP_TR("写入安全快门 SHM 失败", "SHM write failed", "Lỗi ghi SHM", "安全SS SHM 書込失敗", "เขียน SHM พลาด", "Gagal tulis SHM"));
+                 "%s", ZVP_TR("写入安全快门 SHM 失败", "Falha gravar SHM", "Lỗi ghi SHM", "安全SS SHM 書込失敗", "เขียน SHM พลาด", "Gagal tulis SHM"));
         ctx->last_rc = -4;
         return -4;
     }
     int ovr_rc = write_ae_data_override(ctx, false);
     if (ovr_rc != 0) {
         snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                 ZVP_TR("写入安全快门 DRAM 覆盖失败 (%d)", "AE DRAM override failed (%d)", "Lỗi ghi AE DRAM (%d)", "安全SS DRAM 上書失敗 (%d)", "เขียน AE DRAM พลาด (%d)", "Gagal tulis DRAM AE (%d)"),
+                 ZVP_TR("写入安全快门 DRAM 覆盖失败 (%d)", "Falha override AE DRAM (%d)", "Lỗi ghi AE DRAM (%d)", "安全SS DRAM 上書失敗 (%d)", "เขียน AE DRAM พลาด (%d)", "Gagal tulis DRAM AE (%d)"),
                  ovr_rc);
         ctx->last_rc = -8;
         return -8;
@@ -678,7 +678,7 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
         if (safe_phys_write_aligned(&ctx->ops, ZVP_SAFETY_CODE_PA,
                                     k_safety_stub_bin, sizeof(k_safety_stub_bin)) != 0) {
             snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                     "%s", ZVP_TR("写入 RTOS Stub 失败", "Stub write failed", "Lỗi ghi Stub", "RTOS Stub 書込失敗", "เขียน RTOS Stub พลาด", "Gagal tulis Stub"));
+                     "%s", ZVP_TR("写入 RTOS Stub 失败", "Falha gravar stub", "Lỗi ghi Stub", "RTOS Stub 書込失敗", "เขียน RTOS Stub พลาด", "Gagal tulis Stub"));
             ctx->last_rc = -5;
             return -5;
         }
@@ -688,7 +688,7 @@ int zvp_safety_apply(zvp_safety_shutter_ctx_t *ctx)
             (void)write_ae_data_override(ctx, false);
             (void)write_shm_state(ctx, 0u);
             snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                     ZVP_TR("拍照挂钩失败 (%d)", "Still hook failed (%d)", "Lỗi hook ảnh (%d)", "静止画フック失敗 (%d)", "ติด hook ภาพนิ่งพลาด (%d)", "Hook foto gagal (%d)"), rc_s);
+                     ZVP_TR("拍照挂钩失败 (%d)", "Falha hook foto (%d)", "Lỗi hook ảnh (%d)", "静止画フック失敗 (%d)", "ติด hook ภาพนิ่งพลาด (%d)", "Hook foto gagal (%d)"), rc_s);
             ctx->last_rc = -6;
             return -6;
         }
@@ -778,7 +778,7 @@ int zvp_safety_shutdown(zvp_safety_shutter_ctx_t *ctx)
         int rc_s = ensure_site_state(&ctx->ops, &k_still_site, false);
         if (rc_s != 0) {
             snprintf(ctx->status_msg, sizeof(ctx->status_msg),
-                     ZVP_TR("还原失败 s=%d", "Restore err s=%d", "Lỗi khôi phục %d", "復元エラー s=%d", "คืนค่าพลาด s=%d", "Gagal pulih s=%d"),
+                     ZVP_TR("还原失败 s=%d", "Erro restaurar s=%d", "Lỗi khôi phục %d", "復元エラー s=%d", "คืนค่าพลาด s=%d", "Gagal pulih s=%d"),
                      rc_s);
             ctx->last_rc = -3;
             return -3;

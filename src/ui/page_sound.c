@@ -468,8 +468,8 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
                        &s_tools.card_fb, &s_tools.badge_fb, &s_tools.lbl_fb_badge,
                        &s_tools.lbl_fb_desc, &s_tools.btn_fb_start, &s_tools.lbl_fb_start,
                        &s_tools.btn_fb_cfg,
-                       ZVP_TR("对焦包围", "Focus Bracket", "Bao Focus", "フォーカス連写", "คร่อมโฟกัส", "Bracket Fokus"),
-                       ZVP_TR("立即启动", "Start", "Bắt đầu", "開始", "เริ่ม", "Mulai"),
+                       ZVP_TR("对焦包围", "Bracket Foco", "Bao Focus", "フォーカス連写", "คร่อมโฟกัส", "Bracket Fokus"),
+                       ZVP_TR("立即启动", "Iniciar", "Bắt đầu", "開始", "เริ่ม", "Mulai"),
                        on_fb_start_clicked, on_fb_cfg_clicked);
         s_tools.top_primary[col] = s_tools.btn_fb_start;
         s_tools.top_cfg[col] = s_tools.btn_fb_cfg;
@@ -483,8 +483,8 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
                        &s_tools.card_fbrk, &s_tools.badge_fbrk, &s_tools.lbl_fbrk_badge,
                        &s_tools.lbl_fbrk_desc, &s_tools.btn_fbrk_arm, &s_tools.lbl_fbrk_arm,
                        &s_tools.btn_fbrk_cfg,
-                       ZVP_TR("胶片包围", "Film Bracket", "Bao phim", "フィルム連写", "คร่อมฟิล์ม", "Bracket Film"),
-                       ZVP_TR("立即启动", "Start", "Bắt đầu", "開始", "เริ่ม", "Mulai"),
+                       ZVP_TR("胶片包围", "Bracket Filme", "Bao phim", "フィルム連写", "คร่อมฟิล์ม", "Bracket Film"),
+                       ZVP_TR("立即启动", "Iniciar", "Bắt đầu", "開始", "เริ่ม", "Mulai"),
                        on_fbrk_arm_clicked, on_fbrk_cfg_clicked);
         s_tools.top_primary[col] = s_tools.btn_fbrk_arm;
         s_tools.top_cfg[col] = s_tools.btn_fbrk_cfg;
@@ -498,8 +498,8 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
                        &s_tools.card_dexp, &s_tools.badge_dexp, &s_tools.lbl_dexp_badge,
                        &s_tools.lbl_dexp_desc, &s_tools.btn_dexp_arm, &s_tools.lbl_dexp_arm,
                        &s_tools.btn_dexp_cfg,
-                       ZVP_TR("双重曝光", "Double Exp", "Phơi kép", "多重露光", "ภาพซ้อน", "Eksposur Ganda"),
-                       ZVP_TR("立即启动", "Start", "Bắt đầu", "開始", "เริ่ม", "Mulai"),
+                       ZVP_TR("双重曝光", "Dupla Exp", "Phơi kép", "多重露光", "ภาพซ้อน", "Eksposur Ganda"),
+                       ZVP_TR("立即启动", "Iniciar", "Bắt đầu", "開始", "เริ่ม", "Mulai"),
                        on_dexp_arm_clicked, on_dexp_cfg_clicked);
         s_tools.top_primary[col] = s_tools.btn_dexp_arm;
         s_tools.top_cfg[col] = s_tools.btn_dexp_cfg;
@@ -514,7 +514,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_style_bg_color(s_tools.card_sound, ZVP_COLOR_M1_CARD, 0);
 
     lv_obj_t *lt_snd = zvp_ui_make_label(s_tools.card_sound,
-                                         ZVP_TR("自定义快门音", "Custom Shutter Sound", "Âm thanh màn trập", "カスタムシャッター音", "เสียงชัตเตอร์กำหนดเอง", "Suara Rana Kustom"),
+                                         ZVP_TR("自定义快门音", "Som Obturador Pers.", "Âm thanh màn trập", "カスタムシャッター音", "เสียงชัตเตอร์กำหนดเอง", "Suara Rana Kustom"),
                                          ZVP_FEAT_FILE_SHARE ? &zvp_font_zh20 : &zvp_font_zh24, ZVP_COLOR_WHITE);
     lv_obj_set_pos(lt_snd, ZVP_FEAT_FILE_SHARE ? 12 : 16, ZVP_FEAT_FILE_SHARE ? 15 : 10);
     lv_obj_set_width(lt_snd, ZVP_FEAT_FILE_SHARE ? 196 : 310);
@@ -525,7 +525,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_size(s_tools.btn_snd_enable, ZVP_FEAT_FILE_SHARE ? 84 : 122, 34);
     zvp_ui_style_m1_mini_btn(s_tools.btn_snd_enable, ZVP_UI_TONE_NEUTRAL);
     lv_obj_add_event_cb(s_tools.btn_snd_enable, on_snd_enable_clicked, LV_EVENT_CLICKED, NULL);
-    s_tools.lbl_snd_enable = zvp_ui_make_label(s_tools.btn_snd_enable, ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF"),
+    s_tools.lbl_snd_enable = zvp_ui_make_label(s_tools.btn_snd_enable, ZVP_TR("已关闭", "DESL", "Tắt", "無効", "ปิด", "OFF"),
                                                &zvp_font_zh18, ZVP_COLOR_WHITE);
     lv_obj_center(s_tools.lbl_snd_enable);
 
@@ -534,7 +534,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_size(s_tools.btn_mini_enable, ZVP_FEAT_FILE_SHARE ? 88 : 122, 34);
     zvp_ui_style_m1_mini_btn(s_tools.btn_mini_enable, ZVP_UI_TONE_NEUTRAL);
     lv_obj_add_event_cb(s_tools.btn_mini_enable, on_mini_enable_clicked, LV_EVENT_CLICKED, NULL);
-    s_tools.lbl_mini_enable = zvp_ui_make_label(s_tools.btn_mini_enable, ZVP_TR("浮窗: 关", "Mini: OFF", "Mini: Tắt", "ミニ: 切", "มินิ: ปิด", "Mini: OFF"),
+    s_tools.lbl_mini_enable = zvp_ui_make_label(s_tools.btn_mini_enable, ZVP_TR("浮窗: 关", "Mini: DESL", "Mini: Tắt", "ミニ: 切", "มินิ: ปิด", "Mini: OFF"),
                                                 &zvp_font_zh18, ZVP_COLOR_WHITE);
     lv_obj_center(s_tools.lbl_mini_enable);
 
@@ -565,7 +565,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_size(s_tools.btn_snd_test, ZVP_FEAT_FILE_SHARE ? 70 : 106, 40);
     zvp_ui_style_m1_mini_btn(s_tools.btn_snd_test, ZVP_UI_TONE_NEUTRAL);
     lv_obj_add_event_cb(s_tools.btn_snd_test, on_snd_test_clicked, LV_EVENT_CLICKED, NULL);
-    lv_obj_t *lt = zvp_ui_make_label(s_tools.btn_snd_test, ZVP_TR("试听", "Play", "Nghe", "試聴", "ฟัง", "Putar"),
+    lv_obj_t *lt = zvp_ui_make_label(s_tools.btn_snd_test, ZVP_TR("试听", "Tocar", "Nghe", "試聴", "ฟัง", "Putar"),
                                      &zvp_font_zh20, ZVP_COLOR_WHITE);
     lv_obj_center(lt);
 
@@ -584,7 +584,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     lv_obj_set_style_bg_color(s_tools.card_share, ZVP_COLOR_M1_CARD, 0);
 
     lv_obj_t *lt_sh = zvp_ui_make_label(s_tools.card_share,
-                                        ZVP_TR("文件共享", "File Share", "Chia sẻ", "ファイル共有", "แชร์ไฟล์", "Berbagi File"),
+                                        ZVP_TR("文件共享", "Enviar Arq.", "Chia sẻ", "ファイル共有", "แชร์ไฟล์", "Berbagi File"),
                                         &zvp_font_zh24, ZVP_COLOR_WHITE);
     lv_obj_set_pos(lt_sh, 12, 12);
     lv_obj_set_width(lt_sh, share_w - 76);
@@ -606,7 +606,7 @@ static void tools_build(zvp_ui_t *ui, lv_obj_t *page)
     zvp_ui_style_m1_mini_btn(s_tools.btn_share_open, ZVP_UI_TONE_AMBER);
     lv_obj_add_event_cb(s_tools.btn_share_open, on_share_clicked, LV_EVENT_CLICKED, NULL);
     s_tools.lbl_share_open = zvp_ui_make_label(s_tools.btn_share_open,
-                                               ZVP_TR("进入设置 >", "Open >", "Mở >", "設定を開く >", "เปิดตั้งค่า >", "Buka >"),
+                                               ZVP_TR("进入设置 >", "Abrir >", "Mở >", "設定を開く >", "เปิดตั้งค่า >", "Buka >"),
                                                &zvp_font_zh20, ZVP_COLOR_FOCUS_AMBER);
     lv_obj_center(s_tools.lbl_share_open);
 
@@ -684,13 +684,13 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
     zvp_ui_set_label_if_changed(s_tools.lbl_fb_desc, fbs);
     zvp_ui_set_m1_card_active(s_tools.card_fb, fb_run);
     zvp_ui_set_m1_badge(s_tools.badge_fb, s_tools.lbl_fb_badge,
-                        fb_run ? ZVP_TR("拍摄中", "Running", "Đang chạy", "動作中", "กำลังถ่าย", "Berjalan")
+                        fb_run ? ZVP_TR("拍摄中", "Rodando", "Đang chạy", "動作中", "กำลังถ่าย", "Berjalan")
                                : zvp_fb_state_name(rt->fb.state),
                         fb_run ? ZVP_UI_TONE_GREEN : ZVP_UI_TONE_NEUTRAL);
     zvp_ui_set_mini_btn_tone(s_tools.btn_fb_start, fb_run ? ZVP_UI_TONE_RED : ZVP_UI_TONE_AMBER);
     zvp_ui_set_label_if_changed(s_tools.lbl_fb_start,
-                                fb_run ? ZVP_TR("停止拍摄", "Stop", "Dừng", "停止", "หยุด", "Henti")
-                                       : ZVP_TR("立即启动", "Start", "Bắt đầu", "開始", "เริ่ม", "Mulai"));
+                                fb_run ? ZVP_TR("停止拍摄", "Parar", "Dừng", "停止", "หยุด", "Henti")
+                                       : ZVP_TR("立即启动", "Iniciar", "Bắt đầu", "開始", "เริ่ม", "Mulai"));
     zvp_ui_fb_subpage_refresh(ui, rt);
 #endif
 
@@ -706,15 +706,15 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
         fb_running_now = zvp_fb_is_running(&rt->fb);
 #endif
         zvp_ui_set_m1_badge(s_tools.badge_fbrk, s_tools.lbl_fbrk_badge,
-                            fbrk_act ? ZVP_TR("已武装", "Armed", "Đã bật", "待機中", "พร้อม", "Siaga")
-                                     : ZVP_TR("未启用", "Idle", "Tắt", "停止", "ปิด", "Mati"),
+                            fbrk_act ? ZVP_TR("已武装", "Armado", "Đã bật", "待機中", "พร้อม", "Siaga")
+                                     : ZVP_TR("未启用", "Livre", "Tắt", "停止", "ปิด", "Mati"),
                             fbrk_act ? ZVP_UI_TONE_GREEN
                                      : (fb_running_now ? ZVP_UI_TONE_AMBER : ZVP_UI_TONE_NEUTRAL));
     }
     zvp_ui_set_mini_btn_tone(s_tools.btn_fbrk_arm, fbrk_act ? ZVP_UI_TONE_RED : ZVP_UI_TONE_AMBER);
     zvp_ui_set_label_if_changed(s_tools.lbl_fbrk_arm,
-                                fbrk_act ? ZVP_TR("退出武装", "Disarm", "Tắt", "待機解除", "ปิด", "Batal")
-                                         : ZVP_TR("立即启动", "Start", "Bắt đầu", "開始", "เริ่ม", "Mulai"));
+                                fbrk_act ? ZVP_TR("退出武装", "Desarm", "Tắt", "待機解除", "ปิด", "Batal")
+                                         : ZVP_TR("立即启动", "Iniciar", "Bắt đầu", "開始", "เริ่ม", "Mulai"));
     zvp_ui_fbrk_subpage_refresh(ui, rt);
 #endif
 
@@ -733,15 +733,15 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
         other_running = other_running || zvp_fbrk_is_active(&rt->fbrk);
 #endif
         zvp_ui_set_m1_badge(s_tools.badge_dexp, s_tools.lbl_dexp_badge,
-                            dx_act ? ZVP_TR("已武装", "Armed", "Đã bật", "待機中", "พร้อม", "Siaga")
-                                   : ZVP_TR("未启用", "Idle", "Tắt", "停止", "ปิด", "Mati"),
+                            dx_act ? ZVP_TR("已武装", "Armado", "Đã bật", "待機中", "พร้อม", "Siaga")
+                                   : ZVP_TR("未启用", "Livre", "Tắt", "停止", "ปิด", "Mati"),
                             dx_act ? ZVP_UI_TONE_GREEN
                                    : (other_running ? ZVP_UI_TONE_AMBER : ZVP_UI_TONE_NEUTRAL));
     }
     zvp_ui_set_mini_btn_tone(s_tools.btn_dexp_arm, dx_act ? ZVP_UI_TONE_RED : ZVP_UI_TONE_AMBER);
     zvp_ui_set_label_if_changed(s_tools.lbl_dexp_arm,
-                                dx_act ? ZVP_TR("退出武装", "Disarm", "Tắt", "待機解除", "ปิด", "Batal")
-                                       : ZVP_TR("立即启动", "Start", "Bắt đầu", "開始", "เริ่ม", "Mulai"));
+                                dx_act ? ZVP_TR("退出武装", "Desarm", "Tắt", "待機解除", "ปิด", "Batal")
+                                       : ZVP_TR("立即启动", "Iniciar", "Bắt đầu", "開始", "เริ่ม", "Mulai"));
     zvp_ui_dexp_subpage_refresh(ui, rt);
 #endif
 
@@ -749,28 +749,28 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
     zvp_ui_set_mini_btn_tone(s_tools.btn_snd_enable,
                              rt->shutter_sound_enabled ? ZVP_UI_TONE_GREEN : ZVP_UI_TONE_NEUTRAL);
     zvp_ui_set_label_if_changed(s_tools.lbl_snd_enable,
-                                rt->shutter_sound_enabled ? ZVP_TR("已开启", "ON", "Bật", "有効", "เปิด", "ON")
-                                                          : ZVP_TR("已关闭", "OFF", "Tắt", "無効", "ปิด", "OFF"));
+                                rt->shutter_sound_enabled ? ZVP_TR("已开启", "LIG", "Bật", "有効", "เปิด", "ON")
+                                                          : ZVP_TR("已关闭", "DESL", "Tắt", "無効", "ปิด", "OFF"));
 
     zvp_ui_set_mini_btn_tone(s_tools.btn_mini_enable,
                              rt->mini_widget_enabled ? ZVP_UI_TONE_AMBER : ZVP_UI_TONE_NEUTRAL);
     zvp_ui_set_label_if_changed(s_tools.lbl_mini_enable,
-                                rt->mini_widget_enabled ? ZVP_TR("浮窗: 开", "Mini: ON", "Mini: Bật", "ミニ: 入", "มินิ: เปิด", "Mini: ON")
-                                                        : ZVP_TR("浮窗: 关", "Mini: OFF", "Mini: Tắt", "ミニ: 切", "มินิ: ปิด", "Mini: OFF"));
+                                rt->mini_widget_enabled ? ZVP_TR("浮窗: 开", "Mini: LIG", "Mini: Bật", "ミニ: 入", "มินิ: เปิด", "Mini: ON")
+                                                        : ZVP_TR("浮窗: 关", "Mini: DESL", "Mini: Tắt", "ミニ: 切", "มินิ: ปิด", "Mini: OFF"));
 
     const char *cur_snd = rt->sound.selected_name[0]
                               ? rt->sound.selected_name
-                              : ZVP_TR("内置: 苏哈", "Built-in: Suha", "Suha", "内蔵: Suha", "ในตัว: Suha", "Bawaan: Suha");
+                              : ZVP_TR("内置: 苏哈", "Nativo: Suha", "Suha", "内蔵: Suha", "ในตัว: Suha", "Bawaan: Suha");
     zvp_ui_set_label_if_changed(s_tools.lbl_snd_name, cur_snd);
 
     char test_buf[128];
     if (rt->sound.last_error != 0) {
         snprintf(test_buf, sizeof(test_buf),
-                 ZVP_TR("转换失败 err=%d (需 16bit PCM WAV)", "Convert err=%d (16b PCM WAV)", "Lỗi %d", "変換失敗 err=%d (16bit PCM WAV必須)", "แปลงพลาด err=%d (ต้องเป็น 16bit PCM WAV)", "Err konversi=%d (16b PCM WAV)"),
+                 ZVP_TR("转换失败 err=%d (需 16bit PCM WAV)", "Erro conv=%d (16b PCM WAV)", "Lỗi %d", "変換失敗 err=%d (16bit PCM WAV必須)", "แปลงพลาด err=%d (ต้องเป็น 16bit PCM WAV)", "Err konversi=%d (16b PCM WAV)"),
                  (int)rt->sound.last_error);
     } else if (rt->sound.play_count > 0u) {
         snprintf(test_buf, sizeof(test_buf),
-                 ZVP_TR("已播放 %u 次 (%uB F0) · %s", "Played %ux (%uB) · %s", "Phát %u (%uB) · %s", "再生 %u 回 (%uB F0) · %s", "เล่นแล้ว %u ครั้ง (%uB) · %s", "Diputar %ux (%uB) · %s"),
+                 ZVP_TR("已播放 %u 次 (%uB F0) · %s", "Tocado %ux (%uB) · %s", "Phát %u (%uB) · %s", "再生 %u 回 (%uB F0) · %s", "เล่นแล้ว %u ครั้ง (%uB) · %s", "Diputar %ux (%uB) · %s"),
                  (unsigned)rt->sound.play_count, (unsigned)rt->sound.last_f0_bytes,
                  rt->sound.last_source_label);
     } else {
@@ -790,9 +790,9 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
     bool sh_on = sh_ready || rt->share.desired_enabled;
     zvp_ui_set_m1_card_active(s_tools.card_share, sh_on);
     zvp_ui_set_m1_badge(s_tools.badge_share, s_tools.lbl_share_badge,
-                        sh_ready ? ZVP_TR("运行中", "ON", "Bật", "稼働", "เปิด", "ON")
-                                 : (rt->share.desired_enabled ? ZVP_TR("启动中", "BUSY", "Bận", "起動", "เริ่ม", "SIBUK")
-                                                              : ZVP_TR("已关闭", "OFF", "Tắt", "オフ", "ปิด", "OFF")),
+                        sh_ready ? ZVP_TR("运行中", "LIG", "Bật", "稼働", "เปิด", "ON")
+                                 : (rt->share.desired_enabled ? ZVP_TR("启动中", "OCUP", "Bận", "起動", "เริ่ม", "SIBUK")
+                                                              : ZVP_TR("已关闭", "DESL", "Tắt", "オフ", "ปิด", "OFF")),
                         sh_ready ? ZVP_UI_TONE_GREEN
                                  : (rt->share.desired_enabled ? ZVP_UI_TONE_AMBER : ZVP_UI_TONE_NEUTRAL));
     if (s_tools.lbl_share_desc) {
@@ -802,7 +802,7 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
                      rt->share.active_ip, (unsigned)(rt->share.cfg.http_port ? rt->share.cfg.http_port : 8080u));
         } else if (rt->share.desired_enabled) {
             snprintf(sh_desc, sizeof(sh_desc), "%s",
-                     ZVP_TR("正在启动 Wi-Fi...", "Starting Wi-Fi...", "Đang bật Wi-Fi...", "Wi-Fi 起動中...", "กำลังเปิด Wi-Fi...", "Menyalakan Wi-Fi..."));
+                     ZVP_TR("正在启动 Wi-Fi...", "Iniciando Wi-Fi...", "Đang bật Wi-Fi...", "Wi-Fi 起動中...", "กำลังเปิด Wi-Fi...", "Menyalakan Wi-Fi..."));
         } else {
             snprintf(sh_desc, sizeof(sh_desc), "%s",
                      ZVP_TR("相册 / SD 卡 / FTP", "Album / SD / FTP", "Ảnh / SD / FTP", "画像 / SD / FTP", "อัลบั้ม / SD / FTP", "Album / SD / FTP"));
@@ -812,8 +812,8 @@ static void tools_refresh(zvp_ui_t *ui, const zvp_runtime_t *rt)
     zvp_ui_set_mini_btn_tone(s_tools.btn_share_open,
                              sh_ready ? ZVP_UI_TONE_GREEN : ZVP_UI_TONE_AMBER);
     zvp_ui_set_label_if_changed(s_tools.lbl_share_open,
-                                sh_on ? ZVP_TR("管理共享 >", "Manage >", "Quản lý >", "管理 >", "จัดการ >", "Kelola >")
-                                      : ZVP_TR("进入设置 >", "Open >", "Mở >", "設定を開く >", "เปิดตั้งค่า >", "Buka >"));
+                                sh_on ? ZVP_TR("管理共享 >", "Gerenc >", "Quản lý >", "管理 >", "จัดการ >", "Kelola >")
+                                      : ZVP_TR("进入设置 >", "Abrir >", "Mở >", "設定を開く >", "เปิดตั้งค่า >", "Buka >"));
     if (s_tools.submode == ZVP_TOOL_SUB_SHARE) {
         zvp_ui_share_subpage_refresh(ui, rt);
     }
